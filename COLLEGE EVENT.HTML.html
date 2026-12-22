@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechSpark 2027 — one day, five events and endless ideas at the College Main Auditorium.">
+  <title>TechSpark 2027 | College Tech Fest</title>
+  <style>
+    /* EDIT ZONE 1: COLOURS AND FONTS */
+    :root {
+      --main-color: #4C1D95;
+      --background-color: #F5F3FF;
+      --accent-color: #BE185D;
+      --text-color: #1F2937;
+      --heading-font: "Trebuchet MS", sans-serif;
+      --body-font: Verdana, sans-serif;
+      --corner: 12px;
+
+      /* EDIT ZONE 2: ANIMATION */
+      --fade-time: 0.8s;
+      --fade-distance: 40px;
+      --hover-time: 0.3s;
+      --hover-lift: -8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      color: var(--text-color);
+      background: var(--background-color);
+      font-family: var(--body-font);
+      line-height: 1.65;
+    }
+    h1, h2, h3, .brand { font-family: var(--heading-font); }
+    h2 { color: var(--main-color); font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 12px; }
+    p { margin-top: 0; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+
+    /* HEADER AND NAVIGATION */
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--background-color);
+      box-shadow: 0 3px 16px rgba(31, 41, 55, .1);
+    }
+    .nav-wrap {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { color: var(--main-color); font-size: 1.4rem; font-weight: 800; }
+    .brand span { color: var(--accent-color); }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a { font-size: .86rem; font-weight: 700; }
+    nav a:hover { color: var(--accent-color); }
+    .menu-toggle {
+      display: none; border: 0; background: transparent;
+      color: var(--main-color); font-size: 1.6rem; cursor: pointer;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      color: #fff; text-align: center; padding: 90px 0 96px;
+      background: radial-gradient(circle at top right, #7E22CE, var(--main-color) 58%, #2E1065);
+    }
+    .hero-icon { font-size: 4rem; margin-bottom: 12px; }
+    .eyebrow {
+      display: inline-block; margin-bottom: 15px; padding: 6px 13px;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+      color: #FCE7F3; font-size: .8rem; font-weight: 700; letter-spacing: .08em;
+    }
+    .hero h1 {
+      max-width: 850px; margin: 0 auto 16px;
+      font-size: clamp(2.35rem, 6vw, 4.25rem); line-height: 1.12;
+    }
+    .hero p { max-width: 650px; margin: 0 auto 27px; color: #EDE9FE; }
+    .btn {
+      display: inline-block; border: 0; border-radius: var(--corner);
+      padding: 13px 23px; background: var(--accent-color); color: #fff;
+      font: 700 .95rem var(--body-font); cursor: pointer;
+      transition: transform var(--hover-time), background var(--hover-time);
+    }
+    .btn:hover { transform: translateY(-3px); background: #9D174D; }
+    .countdown-wrap { margin: 38px auto 0; max-width: 680px; }
+    .countdown-title { margin-bottom: 13px; color: #FCE7F3; font-weight: 700; }
+    .countdown {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .time-box {
+      padding: 16px 8px; border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--corner); background: rgba(255,255,255,.12);
+      backdrop-filter: blur(5px);
+    }
+    .time-box strong { display: block; font: 800 clamp(1.5rem, 4vw, 2.2rem) var(--heading-font); }
+    .time-box span { color: #EDE9FE; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+    #countdown-message { margin: 14px 0 0; color: #FCE7F3; font-weight: 700; }
+
+    /* SHARED SECTION STYLES */
+    section { padding: 76px 0; }
+    .section-intro { max-width: 700px; margin-bottom: 30px; }
+    .section-intro p { color: #4B5563; }
+
+    /* ABOUT SECTION */
+    .about-layout {
+      display: grid; grid-template-columns: 1.2fr .8fr;
+      gap: 38px; align-items: center;
+    }
+    .about-art {
+      min-height: 235px; display: grid; place-items: center;
+      border-radius: var(--corner); background: #E9D5FF; font-size: 5rem;
+    }
+    .event-meta {
+      display: flex; flex-wrap: wrap; gap: 12px 20px;
+      margin-top: 20px; color: var(--main-color); font-weight: 700;
+    }
+
+    /* EVENTS SECTION */
+    .events-section { background: #fff; }
+    .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .event-card {
+      padding: 24px; border: 1px solid #E9D5FF; border-radius: var(--corner);
+      background: var(--background-color);
+      transition: transform var(--hover-time), box-shadow var(--hover-time);
+    }
+    .event-card:hover {
+      transform: translateY(var(--hover-lift));
+      box-shadow: 0 12px 24px rgba(76, 29, 149, .12);
+    }
+    .event-icon { font-size: 2.2rem; }
+    .event-card h3 { margin: 12px 0 5px; color: var(--main-color); font-size: 1.15rem; }
+    .event-card p { margin: 0; color: #4B5563; font-size: .9rem; }
+
+    /* SCHEDULE SECTION */
+    .schedule-section { background: #EDE9FE; }
+    .timeline { max-width: 760px; margin: 28px 0 0 8px; }
+    .timeline-item {
+      position: relative; display: grid; grid-template-columns: 105px 1fr;
+      gap: 20px; padding: 0 0 28px 27px; border-left: 3px solid #C4B5FD;
+    }
+    .timeline-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -9px; top: 4px;
+      width: 15px; height: 15px; border-radius: 50%;
+      background: var(--accent-color); border: 3px solid var(--background-color);
+    }
+    .timeline-time { color: var(--accent-color); font-weight: 800; }
+    .timeline-item h3 { margin: 0 0 3px; color: var(--main-color); font-size: 1.05rem; }
+    .timeline-item p { margin: 0; color: #4B5563; font-size: .9rem; }
+
+    /* FAQ SECTION */
+    .faq-section { background: #fff; }
+    .faq-list { max-width: 820px; }
+    .faq-item { border-bottom: 1px solid #E5E7EB; }
+    .faq-question {
+      width: 100%; display: flex; justify-content: space-between; gap: 15px;
+      padding: 19px 0; border: 0; background: transparent; text-align: left;
+      color: var(--main-color); font: 700 1rem var(--body-font); cursor: pointer;
+    }
+    .faq-answer { display: none; padding: 0 30px 17px 0; color: #4B5563; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-mark { transform: rotate(45deg); }
+    .faq-mark { font-size: 1.4rem; transition: transform var(--hover-time); }
+
+    /* CONTACT SECTION */
+    .contact-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 25px;
+      padding: 34px; border-radius: var(--corner);
+      color: #fff; background: var(--main-color);
+    }
+    .contact-card h2 { color: #fff; }
+    .contact-card p { margin-bottom: 5px; color: #EDE9FE; }
+
+    /* FOOTER SECTION */
+    footer { padding: 24px 0; background: #2E1065; color: #EDE9FE; text-align: center; font-size: .85rem; }
+    footer p { margin: 0; }
+
+    /* SCROLL REVEAL ANIMATION */
+    .reveal {
+      opacity: 0; transform: translateY(var(--fade-distance));
+      transition: opacity var(--fade-time) ease, transform var(--fade-time) ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE AND TABLET RESPONSIVE STYLES */
+    @media (max-width: 850px) {
+      .event-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { gap: 13px; }
+      nav a { font-size: .77rem; }
+    }
+    @media (max-width: 620px) {
+      .nav-wrap { min-height: 66px; }
+      .menu-toggle { display: block; }
+      nav {
+        display: none; position: absolute; top: 66px; left: 0; right: 0;
+        padding: 16px 5%; background: var(--background-color);
+        box-shadow: 0 10px 15px rgba(31, 41, 55, .12);
+        flex-direction: column; align-items: flex-start; gap: 15px;
+      }
+      nav.open { display: flex; }
+      nav a { font-size: .9rem; }
+      .hero { padding: 72px 0 78px; }
+      section { padding: 58px 0; }
+      .about-layout { grid-template-columns: 1fr; }
+      .about-art { min-height: 155px; }
+      .event-grid { grid-template-columns: 1fr; }
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 26px; }
+      .timeline-item { grid-template-columns: 85px 1fr; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER SECTION -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">⚡ Tech<span>Spark</span> 2027</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="container reveal">
+        <div class="hero-icon" aria-hidden="true">💡🚀</div>
+        <div class="eyebrow">COLLEGE TECH FEST · 2027</div>
+        <h1>One day. Five events. Endless ideas.</h1>
+        <p>Bring your curiosity, creativity and skills. Be part of a day filled with technology, challenges and new ideas.</p>
+        <a class="btn" href="#events">View Events</a>
+
+        <div class="countdown-wrap" aria-label="Countdown to TechSpark 2027">
+          <div class="countdown-title">Countdown to the big day</div>
+          <div class="countdown" id="countdown">
+            <div class="time-box"><strong id="days">--</strong><span>Days</span></div>
+            <div class="time-box"><strong id="hours">--</strong><span>Hours</span></div>
+            <div class="time-box"><strong id="minutes">--</strong><span>Minutes</span></div>
+            <div class="time-box"><strong id="seconds">--</strong><span>Seconds</span></div>
+          </div>
+          <p id="countdown-message" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+      <div class="container about-layout reveal">
+        <div>
+          <h2>About TechSpark 2027</h2>
+          <p>TechSpark 2027 is an imaginary college tech fest created for students who enjoy exploring ideas, solving problems and expressing their creativity.</p>
+          <p>Join us for five different events in one exciting day. Come ready to learn, take part and enjoy the experience with fellow students.</p>
+          <div class="event-meta">
+            <span>📅 20 February 2027</span>
+            <span>🕘 9:00 AM</span>
+            <span>📍 College Main Auditorium</span>
+          </div>
+        </div>
+        <div class="about-art" aria-hidden="true">🧑‍💻💜</div>
+      </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section class="events-section" id="events">
+      <div class="container reveal">
+        <div class="section-intro">
+          <h2>Explore Our Events</h2>
+          <p>Five activities to spark your skills, imagination and teamwork.</p>
+        </div>
+        <div class="event-grid">
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">💻</div>
+            <h3>Coding Contest</h3>
+            <p>Put your programming and problem-solving skills to the test.</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">🧠</div>
+            <h3>Quiz</h3>
+            <p>Challenge your knowledge with a fun quiz experience.</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">🎨</div>
+            <h3>Poster Design</h3>
+            <p>Turn your creative ideas into an eye-catching poster.</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">🛠️</div>
+            <h3>Project Expo</h3>
+            <p>Explore projects and share innovative ideas.</p>
+          </article>
+          <article class="event-card">
+            <div class="event-icon" aria-hidden="true">🎮</div>
+            <h3>Gaming</h3>
+            <p>Enjoy a lively gaming event with fellow students.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE SECTION -->
+    <section class="schedule-section" id="schedule">
+      <div class="container reveal">
+        <div class="section-intro">
+          <h2>Event Schedule</h2>
+          <p>Plan your day at TechSpark 2027.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time">9:00 AM</div>
+            <div><h3>Inauguration</h3><p>Welcome and opening of the tech fest.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">10:00 AM</div>
+            <div><h3>Events Begin</h3><p>All five events get underway.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">1:00 PM</div>
+            <div><h3>Lunch</h3><p>Lunch break.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">2:00 PM</div>
+            <div><h3>Finals</h3><p>Final rounds and event wrap-ups.</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time">4:00 PM</div>
+            <div><h3>Prize Distribution</h3><p>Closing celebration and prize distribution.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faqs">
+      <div class="container reveal">
+        <div class="section-intro">
+          <h2>Frequently Asked Questions</h2>
+          <p>A few quick details about the fest.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>When and where is TechSpark 2027?</span><span class="faq-mark" aria-hidden="true">＋</span>
+            </button>
+            <div class="faq-answer">The event is scheduled for 20 February 2027 at 9:00 AM in the College Main Auditorium.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>What events are included?</span><span class="faq-mark" aria-hidden="true">＋</span>
+            </button>
+            <div class="faq-answer">There are five events: Coding Contest, Quiz, Poster Design, Project Expo and Gaming.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How can I get more information?</span><span class="faq-mark" aria-hidden="true">＋</span>
+            </button>
+            <div class="faq-answer">Contact details: Add details here.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact-card">
+          <div>
+            <h2>Be Part of TechSpark 2027!</h2>
+            <p>Get ready for a day of ideas, creativity and technology.</p>
+            <p><strong>Venue:</strong> College Main Auditorium</p>
+            <p><strong>Contact:</strong> Add details here</p>
+          </div>
+          <a class="btn" href="#events">Explore Events</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> TechSpark 2027. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // EDIT ZONE 3: SETTINGS
+    const FADE_START = 0.2;
+    const EVENT_DATE = "2027-02-20T09:00:00";
+
+    // Mobile navigation menu
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#main-nav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Fade sections into view while scrolling
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: FADE_START });
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // Live countdown to the event date and time
+    const eventTime = new Date(EVENT_DATE).getTime();
+    const countdownMessage = document.querySelector("#countdown-message");
+    const countdown = document.querySelector("#countdown");
+
+    function updateCountdown() {
+      const now = Date.now();
+      const remaining = eventTime - now;
+
+      if (remaining <= 0) {
+        countdown.innerHTML = "";
+        countdownMessage.textContent = "The event has started!";
+        return;
+      }
+
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.querySelector("#days").textContent = days;
+      document.querySelector("#hours").textContent = String(hours).padStart(2, "0");
+      document.querySelector("#minutes").textContent = String(minutes).padStart(2, "0");
+      document.querySelector("#seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    const countdownTimer = setInterval(() => {
+      updateCountdown();
+      if (Date.now() >= eventTime) clearInterval(countdownTimer);
+    }, 1000);
+
+    // Open and close FAQ answers when clicked
+    document.querySelectorAll(".faq-question").forEach(question => {
+      question.addEventListener("click", () => {
+        const item = question.closest(".faq-item");
+        const willOpen = !item.classList.contains("open");
+        item.classList.toggle("open", willOpen);
+        question.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // Set the current year in the footer
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
